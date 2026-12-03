@@ -21,28 +21,28 @@ The logistics team wants to know **which countries, vendors and shipment modes c
 ## Queries (10)
 | # | Business question | SQL concepts |
 |---|---|---|
-| Q1 | Volume, value, freight spend, on-time rate | Aggregates, conditional aggregation |
-| Q2 | 10 worst delays (30+ days late) | WHERE, ORDER BY, LIMIT |
-| Q3 | Reliability vs cost by shipment mode | GROUP BY, NULL handling |
-| Q4 | Countries with 100+ shipments and >10% late | HAVING |
-| Q5 | Delay profile: direct from vendor vs regional warehouse | CASE buckets + CASE pivot |
-| Q6 | Vendors with freight cost per kg above company rate | Subquery in HAVING |
-| Q7 | Countries with the most value delivered late | 2 CTEs, LEFT JOIN, COALESCE |
-| Q8 | Top 3 vendors per product group | DENSE_RANK() OVER (PARTITION BY) |
-| Q9 | Year-over-year value growth and on-time trend | LAG() |
-| Q10 | Freight spend Pareto by country | ROW_NUMBER(), cumulative SUM() OVER |
+| Q1 | Overall KPIs incl. on-time % | Aggregates, CASE |
+| Q2 | 10 most delayed shipments | WHERE, ORDER BY, LIMIT |
+| Q3 | Freight cost and on-time % by mode | GROUP BY |
+| Q4 | Late % by country (100+ shipments) | HAVING |
+| Q5 | On time vs late: direct vs warehouse | CASE WHEN |
+| Q6 | Shipments with above-average freight | Subquery |
+| Q7 | Countries with most value delivered late | CTE |
+| Q8 | Top 3 vendors per product group | RANK() OVER (PARTITION BY) |
+| Q9 | On-time % vs previous year | LAG() |
+| Q10 | Freight by country with running total | SUM() OVER (ORDER BY) |
 
 ## Key findings
-- **10,324 shipments, $1.63B of goods, $68.8M of recorded freight. 88.5% arrive on time, but late shipments are late by 21.4 days on average.**
-- **Air is the most reliable mode (90.4% on time) but freight costs 8.5% of the goods value**, against 3.2% for Truck and 3.4% for Ocean.
-- **Congo DRC has the worst late rate (24.9%).** **Mozambique has 29.3% of its shipment value ($53.3M) delivered late.**
+- **10,324 shipments, $1.63B of goods, $68.8M of recorded freight. 88.5% arrive on time.**
+- **Air Charter costs about $21K per shipment, double Air ($10.5K) and Truck ($10.2K).** Air is the most reliable mode (90.4% on time).
+- **Congo DRC has the worst late rate (24.9%).** **Mozambique has the most shipment value delivered late ($53.3M).**
 - **Shipments from regional warehouses (RDC) are late 17.2% of the time vs 5.3% for direct vendor shipments**, even though RDC is meant to be the faster buffer.
-- **Orgenics** (the largest test-kit vendor) costs **$14.45 per kg** to ship across 600 shipments, about $9.8M of freight.
+- **Shanghai Kehua (KHB)** appears in 5 of the 10 most expensive shipments, with freight of up to $289.7K on a single shipment.
 - On-time performance **dropped from 96.4% (2009) to 76.5% (2011)** and then recovered to 92.1% in 2012.
-- **Nigeria alone is 20.7% of the freight bill.** The top 5 countries make up 55.3%.
+- **Nigeria has the biggest freight bill ($14.3M)**, more than double Zambia in second place ($6.3M).
 
 ## Recommendations
-1. Move non-urgent Air volume to Truck and Ocean where lead time allows. Freight as % of value drops by more than half.
+1. Use Air Charter only for emergencies, and move non-urgent volume to Truck where lead time allows.
 2. Investigate the RDC process for Mozambique, Congo DRC and Zambia, the biggest sources of late value.
-3. Renegotiate freight terms (or consolidate shipments) for high cost-per-kg vendors such as Orgenics.
+3. Renegotiate freight terms (or consolidate shipments) for vendors with very expensive shipments, such as KHB.
 4. Build a country-level early-warning dashboard on `delay_days` so the 2010-2011 slump cannot repeat unnoticed.

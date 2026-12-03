@@ -20,25 +20,25 @@ where manufacturing costs are too high, and which transport routes waste money**
 ## Queries (10)
 | # | Business question | SQL concepts |
 |---|---|---|
-| Q1 | Supply chain KPIs | Aggregates |
-| Q2 | Best sellers with fewer than 20 units in stock | WHERE, ORDER BY, LIMIT |
-| Q3 | Revenue and demand by product type | GROUP BY |
-| Q4 | Slowest / most expensive carrier + mode combinations | GROUP BY 2 columns, HAVING |
-| Q5 | Supplier quality scorecard with risk tier | Conditional SUM(CASE), CASE on aggregate |
-| Q6 | High-revenue SKUs with above-average defect rates | Subqueries in WHERE |
-| Q7 | SKUs with manufacturing cost 50%+ above type average | CTE + INNER JOIN |
+| Q1 | Overall KPIs | Aggregates |
+| Q2 | Best sellers with under 20 units in stock | WHERE, ORDER BY, LIMIT |
+| Q3 | Revenue by product type | GROUP BY |
+| Q4 | Transport cost by carrier + mode (5+ SKUs) | HAVING |
+| Q5 | Passed / failed inspections per supplier | CASE WHEN |
+| Q6 | High revenue + high defect SKUs | Subquery |
+| Q7 | SKUs costing 50%+ above type average | CTE + INNER JOIN |
 | Q8 | Top 3 SKUs per product type | RANK() OVER (PARTITION BY) |
-| Q9 | ABC inventory classification (Pareto) | Running SUM() OVER, CASE |
-| Q10 | Route savings vs cheapest route per transport mode | RANK(), MIN() OVER (PARTITION BY) |
+| Q9 | Running total of revenue | SUM() OVER (ORDER BY) |
+| Q10 | Cheapest route per transport mode | RANK() OVER (PARTITION BY) |
 
 ## Key findings
 - **100 SKUs, 46,099 units sold, $577.6K revenue**, average lead time 16 days, average defect rate 2.28%. Skincare brings 41.8% of revenue.
 - **Stock-out risk:** SKU9 (980 units sold, 14 left, 27-day lead time) and SKU36 (963 sold, 18 left, 23-day lead time), both from Supplier 2, will run out long before they can be restocked.
-- **Supplier 4 has 0 passed inspections and a 66.7% fail rate.** Supplier 5 has the highest average defect rate (2.67%). Supplier 1 is the best performer (1.80% defects, 13 passes).
+- **Supplier 4 has 0 passed inspections and failed 12 of 18.** Supplier 5 has the highest average defect rate (2.67%). Supplier 1 is the best performer (1.80% defects, 13 passes).
 - **21 SKUs** earn above-average revenue *and* have above-average defect rates: the most expensive quality problems.
 - **25 SKUs cost 50%+ more to make than their product-type average.** SKU7 and SKU23 (cosmetics) are about 130% above.
-- **59 SKUs make 80% of revenue.** Revenue is spread widely, so a 16-SKU "C" tail (5% of revenue) is the first candidate for range cuts.
-- **Route B is the most expensive route for Air, Rail and Sea.** Moving every SKU to the cheapest route per mode would save about **$5.1K, around 9.6% of transport cost**.
+- The revenue running total shows it takes **59 SKUs to reach 80% of revenue**, so sales are spread widely across the range.
+- **Route B is the most expensive route for Air, Rail and Sea**, e.g. Rail Route B costs $637 per SKU vs $457 on Route C.
 
 ## Recommendations
 1. Raise reorder points for SKU9 and SKU36 now and add safety stock for long-lead-time best sellers.

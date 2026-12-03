@@ -20,23 +20,23 @@ Operations leadership wants to know **where delivery promises are broken, what i
 ## Queries (10)
 | # | Business question | SQL concepts |
 |---|---|---|
-| Q1 | Executive KPIs: orders, revenue, profit margin, late rate | Aggregates, COUNT(DISTINCT) |
-| Q2 | Which shipping mode breaks its promise most often? | WHERE, GROUP BY, ORDER BY |
-| Q3 | High-volume regions with late rate above 55% | GROUP BY 2 columns, HAVING |
-| Q4 | Top 10 categories by total loss | WHERE on a measure, LIMIT |
-| Q5 | How late are late deliveries? (delay buckets) | CASE WHEN, scalar subquery |
-| Q6 | Products late more often than the company average | Subquery in HAVING |
-| Q7 | Suspected-fraud share of revenue per market | Multiple CTEs, INNER JOIN |
-| Q8 | Top 3 categories in every market | DENSE_RANK() OVER (PARTITION BY) |
-| Q9 | Monthly revenue, MoM growth, YTD running total | LAG(), running SUM() OVER |
-| Q10 | Revenue share of each customer quartile | NTILE(4), SUM(SUM()) OVER () |
+| Q1 | Overall KPIs: orders, revenue, profit, late % | Aggregates |
+| Q2 | Late % by shipping mode | WHERE, GROUP BY |
+| Q3 | Late % by region (5,000+ lines) | HAVING |
+| Q4 | Top 10 loss-making categories | WHERE, ORDER BY, LIMIT |
+| Q5 | Early / on time / late groups | CASE WHEN |
+| Q6 | Products late more than average | Subquery |
+| Q7 | Suspected fraud by market | CTE |
+| Q8 | Top 3 categories per market | RANK() OVER (PARTITION BY) |
+| Q9 | Monthly revenue vs previous month | LAG() |
+| Q10 | Customers split into 4 revenue groups | NTILE() |
 
 ## Key findings
 - **$33.05M revenue, $3.97M profit (12.0% margin), 65,752 orders. 54.8% of order lines carry a late-delivery flag.**
 - **First Class is late 100% of the time**: it promises 1 day and takes 2. Second Class is late 79.8% of the time (promises 2 days, takes about 4). Standard Class is the most reliable at 39.8%.
 - Of shipped lines, **57.3% arrive after the promised date** (33.6% one day late, 16.0% two days, 7.8% three or more). Average profit per line falls from $22.71 (on time) to $20.70 (3+ days late).
 - **Fishing is the #1 revenue category in every market and also the biggest loss pool** (-$728.6K on loss-making lines), followed by Cleats and Camping & Hiking. The same 3 categories lead revenue in all 5 markets.
-- **Suspected fraud = 2.0% to 2.3% of revenue in every market** (1,488 orders, about $741K). USCA has the highest share at 2.34%.
+- **1,488 suspected-fraud orders worth about $741K.** Europe has the most ($227.7K), followed by LATAM ($211.8K).
 - **The top 25% of customers generate 58.6% of revenue**, the bottom 25% only 1.7%.
 - Data note: monthly order lines fall by more than half from October 2017, so the last 4 months should be read with care.
 

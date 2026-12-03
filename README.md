@@ -1,7 +1,7 @@
 # SQL Business Analytics Portfolio: Supply Chain & Finance
 
 Five end-to-end SQL projects on real Kaggle datasets, each answering **10 business questions** that a supply chain
-or financial services company would actually ask. The queries go step by step from basic aggregation to
+or financial services company would actually ask. The queries are kept short and simple, going step by step from basic aggregation to
 **CTEs and window functions**, and every project ends with findings and recommendations.
 
 **Author:** Suraj Narayanan Kutty | Data Analyst / Data Scientist | [GitHub](https://github.com/Neko0530)
@@ -14,8 +14,8 @@ or financial services company would actually ask. The queries go step by step fr
 |---|---|---|---|---|---|
 | 1 | [Supply Chain Delivery Performance & Profitability](01-supply-chain-delivery-performance) | Supply chain / retail logistics | [DataCo Smart Supply Chain](https://www.kaggle.com/datasets/shashwatwork/dataco-smart-supply-chain-for-big-data-analysis) | 180,519 | First Class shipping is late **100%** of the time. The top 25% of customers drive **58.6%** of revenue. |
 | 2 | [Supplier, Inventory & Logistics Cost Analysis](02-supplier-inventory-logistics) | Supply chain / procurement | [Supply Chain Analysis](https://www.kaggle.com/datasets/harshsingh2209/supply-chain-analysis) | 100 SKUs | Supplier 4 has **0 passed inspections**. Two best sellers will stock out before restock. |
-| 3 | [Global Shipment Delivery & Freight Cost Analysis](03-shipment-freight-cost-analysis) | Supply chain / global logistics | [Supply Chain Shipment Pricing (USAID)](https://www.kaggle.com/datasets/divyeshardeshana/supply-chain-shipment-pricing-data) | 10,324 | Air freight costs **8.5%** of goods value vs **3.2%** by truck. Warehouse (RDC) shipments are late 3x as often. |
-| 4 | [Credit Risk & Loan Default Analysis](04-credit-risk-loan-default) | Banking / lending | [Credit Risk Dataset](https://www.kaggle.com/datasets/laotse/credit-risk-dataset) | 32,581 | Grade D = 11% of loans but **31.7%** of expected loss. A 14% rate cut-off avoids **45%** of defaults. |
+| 3 | [Global Shipment Delivery & Freight Cost Analysis](03-shipment-freight-cost-analysis) | Supply chain / global logistics | [Supply Chain Shipment Pricing (USAID)](https://www.kaggle.com/datasets/divyeshardeshana/supply-chain-shipment-pricing-data) | 10,324 | Air Charter costs **2x** per shipment vs Air or Truck. Warehouse (RDC) shipments are late 3x as often. |
+| 4 | [Credit Risk & Loan Default Analysis](04-credit-risk-loan-default) | Banking / lending | [Credit Risk Dataset](https://www.kaggle.com/datasets/laotse/credit-risk-dataset) | 32,581 | Grade D = 11% of loans but the **largest estimated loss ($10.5M)**. Loans priced 14%+ hold **45%** of defaults. |
 | 5 | [Bank Transaction Fraud Detection](05-bank-transaction-fraud-detection) | Banking / fraud | [Bank Transaction Fraud Detection](https://www.kaggle.com/datasets/valakhorasani/bank-transaction-dataset-for-fraud-detection) | 2,512 | Rule-based tiers cut the review queue by **86%**. A card-testing pattern was found with LAG(). |
 
 ## SQL skills covered (every project)
@@ -24,10 +24,10 @@ or financial services company would actually ask. The queries go step by step fr
 |---|---|
 | Basics | `SELECT`, `WHERE`, `ORDER BY`, `LIMIT`, aggregate functions, `COUNT(DISTINCT)`, `ROUND` |
 | Grouping | `GROUP BY` (one and many columns), `HAVING` with aggregate conditions |
-| Logic | `CASE WHEN` buckets, conditional aggregation `SUM(CASE ...)`, CASE pivots, `COALESCE`, `NULLIF`, NULL handling |
+| Logic | `CASE WHEN` groups and conditional counts with `SUM(CASE ...)` |
 | Subqueries | Scalar subqueries in `SELECT`, `WHERE` and `HAVING` |
-| CTEs & joins | Multi-step `WITH` queries, `INNER JOIN`, `LEFT JOIN`, `CROSS JOIN` |
-| Window functions | `RANK`, `DENSE_RANK`, `ROW_NUMBER`, `NTILE`, `LAG`, running totals, moving averages, share of total with `SUM() OVER ()` |
+| CTEs & joins | Simple `WITH` queries, `INNER JOIN` |
+| Window functions | `RANK`, `ROW_NUMBER`, `NTILE`, `LAG`, running totals, moving averages |
 | Data prep | `LOAD DATA` with column mapping, `STR_TO_DATE`, `DATEDIFF`, `REGEXP` cleaning, staging to clean table |
 
 ## Repository layout

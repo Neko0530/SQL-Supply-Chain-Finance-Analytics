@@ -1,4 +1,4 @@
-/* =====================================================================
+/*
    PROJECT 1 - SETUP: Supply Chain Delivery Performance & Profitability
    Source  : DataCo Smart Supply Chain for Big Data Analysis (Kaggle)
              File: DataCoSupplyChainDataset.csv  (180,519 rows, 53 columns)
@@ -7,7 +7,7 @@
                SET GLOBAL local_infile = 1
              and connect with --local-infile=1 (or enable it in Workbench:
              Connection > Advanced > Others: OPT_LOCAL_INFILE=1)
-   ===================================================================== */
+*/
 
 CREATE DATABASE IF NOT EXISTS supply_chain_db;
 USE supply_chain_db;

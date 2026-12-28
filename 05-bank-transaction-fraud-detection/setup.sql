@@ -1,9 +1,9 @@
-/* =====================================================================
+/*
    PROJECT 5 - SETUP: Bank Transaction Fraud Detection
    Source  : Bank Transaction Dataset for Fraud Detection (Kaggle)
              File: bank_transactions_data_2.csv  (2,512 transactions, 16 columns)
    Target  : MySQL 8.0+   (SET GLOBAL local_infile = 1 before loading)
-   ===================================================================== */
+*/
 
 CREATE DATABASE IF NOT EXISTS finance_db;
 USE finance_db;

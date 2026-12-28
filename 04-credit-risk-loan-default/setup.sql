@@ -1,9 +1,9 @@
-/* =====================================================================
+/*
    PROJECT 4 - SETUP: Credit Risk & Loan Default Analysis
    Source  : Credit Risk Dataset (Kaggle)
              File: credit_risk_dataset.csv  (32,581 loan applications, 12 columns)
    Target  : MySQL 8.0+   (SET GLOBAL local_infile = 1 before loading)
-   ===================================================================== */
+*/
 
 CREATE DATABASE IF NOT EXISTS finance_db;
 USE finance_db;

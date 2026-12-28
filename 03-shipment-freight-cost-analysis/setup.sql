@@ -1,4 +1,4 @@
-/* =====================================================================
+/*
    PROJECT 3 - SETUP: Global Shipment Delivery & Freight Cost Analysis
    Source  : Supply Chain Shipment Pricing Data - USAID SCMS (Kaggle)
              File: SCMS_Delivery_History_Dataset.csv  (10,324 shipments, 33 columns)
@@ -6,12 +6,12 @@
    Why 2 steps: the raw file mixes numbers and text in the same column
    (e.g. freight = "Freight Included in Commodity Cost"), so we load everything
    as text into a staging table, then clean and convert into the final table.
-   ===================================================================== */
+*/
 
 CREATE DATABASE IF NOT EXISTS supply_chain_db;
 USE supply_chain_db;
 
--- ---------- Step 1: raw staging table (all text) ----------
+-- Step 1: raw staging table (all text)
 DROP TABLE IF EXISTS shipments_raw;
 CREATE TABLE shipments_raw (
     id                       VARCHAR(20),
@@ -58,7 +58,7 @@ FIELDS TERMINATED BY ',' OPTIONALLY ENCLOSED BY '"'
 LINES TERMINATED BY '\r'
 IGNORE 1 LINES;
 
--- ---------- Step 2: clean, typed analysis table ----------
+-- Step 2: clean, typed analysis table
 DROP TABLE IF EXISTS shipments;
 CREATE TABLE shipments (
     shipment_id              INT PRIMARY KEY,

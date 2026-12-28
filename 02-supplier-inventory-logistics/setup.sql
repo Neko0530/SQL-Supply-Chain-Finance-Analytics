@@ -1,9 +1,9 @@
-/* =====================================================================
+/*
    PROJECT 2 - SETUP: Supplier, Inventory & Logistics Cost Analysis
    Source  : Supply Chain Analysis - Fashion & Beauty start-up (Kaggle)
              File: supply_chain_data.csv  (100 SKUs, 24 columns)
    Target  : MySQL 8.0+   (SET GLOBAL local_infile = 1 before loading)
-   ===================================================================== */
+*/
 
 CREATE DATABASE IF NOT EXISTS supply_chain_db;
 USE supply_chain_db;
